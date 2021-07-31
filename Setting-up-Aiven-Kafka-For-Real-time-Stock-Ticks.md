@@ -21,7 +21,7 @@ Once the service is created, we download Access Key, Access Certificate and CA C
 
 We make sure that Kafka REST is enabled. This will help us to fetch and view messages on Aiven console.
 
-https://github.com/nagads/kafka-stock-tick/blob/master/images/img5.png
+![](https://github.com/nagads/kafka-stock-tick/blob/master/images/img5.png)
 
 ***
 
@@ -70,11 +70,12 @@ Subscribe to get Bitcoin real time price from BINANCE exchange.
 
 
 
+
 Communicating from python to Aiven Kafka is very easy. Place cert files downloaded in Step 1 in the certs folder of this project.
 Below snippet in **finnhubquote.py** initializes Kafka Producer.
 
-
-`producer = KafkaProducer(
+`
+producer = KafkaProducer(
     bootstrap_servers="kafka-stock-tick-sample-koride-7a85.aivencloud.com:20158",
     #bootstrap_servers="<INSTANCE_NAME>-<PROJECT_NAME>.aivencloud.com:<PORT>",
     security_protocol="SSL",
@@ -84,7 +85,9 @@ Below snippet in **finnhubquote.py** initializes Kafka Producer.
     value_serializer=lambda v: json.dumps(v).encode('ascii'),
     key_serializer=lambda v: json.dumps(v).encode('ascii')
 
-)`
+)
+
+`
 
 
 Finally, we will enrich finnhub information with a unique id which will serve as our unique key and add an ISO format timestamp to help us consume and analyze messages.
