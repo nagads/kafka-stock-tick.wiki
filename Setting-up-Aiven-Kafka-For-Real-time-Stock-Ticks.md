@@ -49,14 +49,14 @@ Here is the code snippet from **finnhubquote.py** to fetch information using web
 
 
 
-```if __name__ == "__main__":
+`if __name__ == "__main__":
     websocket.enableTrace(True)
     ws = websocket.WebSocketApp("wss://ws.finnhub.io?token="+token,
                               on_message = on_message,
                               on_error = on_error,
                               on_close = on_close)
     ws.on_open = on_open
-    ws.run_forever()```
+    ws.run_forever()`
 
 
 
@@ -92,7 +92,7 @@ Finally, we will enrich finnhub information with a unique id which will serve as
 
 
 
-```def on_message(ws, message):
+`def on_message(ws, message):
     uuidgen = str(uuid.uuid4())
     timestamp = datetime.datetime.utcnow().isoformat()
     result = json.loads(message)
@@ -106,7 +106,7 @@ Finally, we will enrich finnhub information with a unique id which will serve as
                   key={"key": uuidgen},
                   value={"message": json.dumps(result)}
                   )
-    producer.flush()```
+    producer.flush()`
 
 
 Do note that we have made a liberal use of json.load and json.dump for back and forth transformation from string to json and vice versa.
