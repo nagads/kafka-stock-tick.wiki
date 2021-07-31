@@ -49,14 +49,14 @@ Here is the code snippet from **finnhubquote.py** to fetch information using web
 
 
 
-```if __name__ == "__main__":
+``if __name__ == "__main__":
     websocket.enableTrace(True)
     ws = websocket.WebSocketApp("wss://ws.finnhub.io?token="+token,
                               on_message = on_message,
                               on_error = on_error,
                               on_close = on_close)
     ws.on_open = on_open
-    ws.run_forever()```
+    ws.run_forever()``
 
 
 
