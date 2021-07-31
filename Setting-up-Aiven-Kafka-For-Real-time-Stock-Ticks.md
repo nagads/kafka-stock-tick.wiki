@@ -23,11 +23,18 @@ We make sure that Kafka REST is enabled. This will help us to fetch and view mes
 
 https://github.com/nagads/kafka-stock-tick/blob/master/images/img5.png
 
+***
+
+
 ## 2. Creating Kafka Topic
 
 In this step, we will be creating Kafka Topic stock-ticks. This is where our client will be posting real time messages to.
 
 ![](https://github.com/nagads/kafka-stock-tick/blob/master/images/img6.png)
+
+
+***
+
 
 ## 3. Writing Kafka Client Program in Python
 
@@ -39,6 +46,9 @@ As we are aware, Websocket protocol is the best fit to fetch real time informati
 
 Here is the code snippet from **finnhubquote.py** to fetch information using websocket. Please initialize token variable with your finnub apikey.
 
+
+
+
 `if __name__ == "__main__":
     websocket.enableTrace(True)
     ws = websocket.WebSocketApp("wss://ws.finnhub.io?token="+token,
@@ -48,6 +58,8 @@ Here is the code snippet from **finnhubquote.py** to fetch information using web
     ws.on_open = on_open
     ws.run_forever()`
 
+
+
 Subscribe to get Bitcoin real time price from BINANCE exchange.
 
 `def on_open(ws):
@@ -56,8 +68,11 @@ Subscribe to get Bitcoin real time price from BINANCE exchange.
     ws.send('{"type":"subscribe","symbol":"BINANCE:BTCUSDT"}')
    #ws.send('{"type":"subscribe","symbol":"IC MARKETS:1"}')`
 
+
+
 Communicating from python to Aiven Kafka is very easy. Place cert files downloaded in Step 1 in the certs folder of this project.
-Below snippet in **finnhubquote.py** initializes Kafka Producer
+Below snippet in **finnhubquote.py** initializes Kafka Producer.
+
 
 `producer = KafkaProducer(
     bootstrap_servers="kafka-stock-tick-sample-koride-7a85.aivencloud.com:20158",
@@ -71,7 +86,10 @@ Below snippet in **finnhubquote.py** initializes Kafka Producer
 
 )`
 
+
 Finally, we will enrich finnhub information with a unique id which will serve as our unique key and add an ISO format timestamp to help us consume and analyze messages.
+
+
 
 `def on_message(ws, message):
     uuidgen = str(uuid.uuid4())
@@ -89,15 +107,25 @@ Finally, we will enrich finnhub information with a unique id which will serve as
                   )
     producer.flush()`
 
+
 Do note that we have made a liberal use of json.load and json.dump for back and forth transformation from string to json and vice versa.
+
+
 
 Please note that kafka producer finally converts json objects to json strings for both key and value attributes. This is done using key_serializer and value_serializer and abstracted from us.
 
+
 Thats it. Now we can run finnhubquote.py and relish the volatility of Bitcoin price from Aiven Kafka Console.
+
 
 ![](https://github.com/nagads/kafka-stock-tick/blob/master/images/image9.png)
 
 Do note that Kafka is able to store messages coming in realtime.
+
+
+
+***
+
 
 ## 4. Integrating Kafka Service metrics with Aiven InfluxDB timeseries database and Grafana
 
@@ -145,11 +173,11 @@ Now lets see if Grafana displays our Kafka Metrics
 
 
 
-Wow thats beautiful. Isnt it?
+### Wow thats beautiful. Isnt it?
 
-Please note I have omitted information on latest versions of InfluxDB and purpose/advantages of timeseries database for brevity. Lets save it for our next article.
+### Please note I have omitted information on latest versions of InfluxDB and purpose/advantages of timeseries database for brevity. Lets save it for our next article.
 
-Till then.. stay safe, stay open, with Aiven.
+### Till then.. stay safe, stay open, with Aiven.
 
 
 
