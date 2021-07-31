@@ -49,14 +49,14 @@ Here is the code snippet from **finnhubquote.py** to fetch information using web
 
 
 
-`if __name__ == "__main__":
+```if __name__ == "__main__":
     websocket.enableTrace(True)
     ws = websocket.WebSocketApp("wss://ws.finnhub.io?token="+token,
                               on_message = on_message,
                               on_error = on_error,
                               on_close = on_close)
     ws.on_open = on_open
-    ws.run_forever()`
+    ws.run_forever()```
 
 
 
@@ -74,7 +74,7 @@ Subscribe to get Bitcoin real time price from BINANCE exchange.
 Communicating from python to Aiven Kafka is very easy. Place cert files downloaded in Step 1 in the certs folder of this project.
 Below snippet in **finnhubquote.py** initializes Kafka Producer.
 
-`
+```
 producer = KafkaProducer(
     bootstrap_servers="kafka-stock-tick-sample-koride-7a85.aivencloud.com:20158",
     #bootstrap_servers="<INSTANCE_NAME>-<PROJECT_NAME>.aivencloud.com:<PORT>",
@@ -87,14 +87,14 @@ producer = KafkaProducer(
 
 )
 
-`
+```
 
 
 Finally, we will enrich finnhub information with a unique id which will serve as our unique key and add an ISO format timestamp to help us consume and analyze messages.
 
 
 
-`def on_message(ws, message):
+```def on_message(ws, message):
     uuidgen = str(uuid.uuid4())
     timestamp = datetime.datetime.utcnow().isoformat()
     result = json.loads(message)
@@ -108,14 +108,14 @@ Finally, we will enrich finnhub information with a unique id which will serve as
                   key={"key": uuidgen},
                   value={"message": json.dumps(result)}
                   )
-    producer.flush()`
+    producer.flush()```
 
 
 Do note that we have made a liberal use of json.load and json.dump for back and forth transformation from string to json and vice versa.
 
 
 
-Please note that kafka producer finally converts json objects to json strings for both key and value attributes. This is done using key_serializer and value_serializer and abstracted from us.
+Kafka producer finally converts json objects to json strings for both key and value attributes. This is done using key_serializer and value_serializer and abstracted from us.
 
 
 Thats it. Now we can run finnhubquote.py and relish the volatility of Bitcoin price from Aiven Kafka Console.
