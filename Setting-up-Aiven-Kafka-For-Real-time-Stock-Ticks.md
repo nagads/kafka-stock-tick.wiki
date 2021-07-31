@@ -82,9 +82,7 @@ Below snippet in **finnhubquote.py** initializes Kafka Producer.
     ssl_certfile=folderName+"service.cert",
     ssl_keyfile=folderName+"service.key",
     value_serializer=lambda v: json.dumps(v).encode('ascii'),
-    key_serializer=lambda v: json.dumps(v).encode('ascii')
-
-)`
+    key_serializer=lambda v: json.dumps(v).encode('ascii'))`
 
 
 
